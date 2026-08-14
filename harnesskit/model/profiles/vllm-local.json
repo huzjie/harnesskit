@@ -1,0 +1,6 @@
+{
+  "provider": "openai-compat",
+  "base_url": "http://localhost:8000/v1",
+  "model": "default",
+  "env_key": "VLLM_API_KEY"
+}

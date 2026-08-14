@@ -1,0 +1,2 @@
+# harnesskit core runs on the Python standard library alone.
+# This file intentionally lists nothing (kept for tooling parity).

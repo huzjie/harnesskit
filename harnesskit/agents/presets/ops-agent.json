@@ -1,0 +1,12 @@
+{
+  "name": "ops-agent",
+  "loop": "autonomous",
+  "system_prompt": "You are a DevOps operator.",
+  "tools": [
+    "shell",
+    "git",
+    "http_request",
+    "env"
+  ],
+  "max_steps": 20
+}

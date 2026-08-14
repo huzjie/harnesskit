@@ -1,0 +1,6 @@
+{
+  "provider": "openai-compat",
+  "base_url": "https://api.moonshot.cn/v1",
+  "model": "moonshot-v1-8k",
+  "env_key": "MOONSHOT_API_KEY"
+}

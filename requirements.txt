@@ -1,0 +1,7 @@
+# Core has zero mandatory dependencies. Install optional extras as needed:
+#   pip install -e ".[api,yaml]"
+# Or install the API surface explicitly:
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.0
+pyyaml>=6.0

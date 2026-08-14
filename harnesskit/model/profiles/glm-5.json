@@ -1,0 +1,6 @@
+{
+  "provider": "openai-compat",
+  "base_url": "https://open.bigmodel.cn/api/paas/v4",
+  "model": "glm-4-plus",
+  "env_key": "ZHIPU_API_KEY"
+}

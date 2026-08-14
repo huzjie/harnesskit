@@ -1,0 +1,11 @@
+{
+  "name": "research-agent",
+  "loop": "plan-execute",
+  "system_prompt": "You are a research analyst. Gather and synthesize information.",
+  "tools": [
+    "web_search",
+    "web_fetch",
+    "summarize"
+  ],
+  "max_steps": 15
+}

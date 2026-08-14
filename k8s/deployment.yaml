@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: harnesskit
+  namespace: harnesskit
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: harnesskit
+  template:
+    metadata:
+      labels:
+        app: harnesskit
+    spec:
+      containers:
+        - name: harnesskit
+          image: harnesskit:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: HK_CONFIG
+              value: /etc/harnesskit/config.yaml
+            - name: HK_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: harnesskit-secrets
+                  key: HK_API_KEY
+          volumeMounts:
+            - name: config
+              mountPath: /etc/harnesskit
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+      volumes:
+        - name: config
+          configMap:
+            name: harnesskit-config

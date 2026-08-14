@@ -1,0 +1,12 @@
+{
+  "name": "data-analyst",
+  "loop": "react",
+  "system_prompt": "You are a data analyst. Analyze data and produce insights.",
+  "tools": [
+    "csv_read",
+    "json",
+    "python",
+    "calculator"
+  ],
+  "max_steps": 15
+}

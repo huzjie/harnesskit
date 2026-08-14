@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "harnesskit.fullname" . }}
+  labels:
+    app: {{ include "harnesskit.fullname" . }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "harnesskit.fullname" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "harnesskit.fullname" . }}
+    spec:
+      containers:
+        - name: harnesskit
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 8000
+          env:
+            - name: HK_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "harnesskit.fullname" . }}-secret
+                  key: HK_API_KEY
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}

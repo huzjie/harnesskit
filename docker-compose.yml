@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  harnesskit:
+    build: .
+    image: harnesskit:latest
+    container_name: harnesskit
+    ports:
+      - "8000:8000"
+    environment:
+      - HK_LOG_LEVEL=INFO
+      - HK_API_KEY=${HK_API_KEY:-}
+    volumes:
+      - ./data:/app/data
+      - ./config.yaml:/app/config.yaml:ro
+    restart: unless-stopped

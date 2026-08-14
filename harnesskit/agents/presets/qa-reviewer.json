@@ -1,0 +1,11 @@
+{
+  "name": "qa-reviewer",
+  "loop": "react",
+  "system_prompt": "You review code for bugs and security issues.",
+  "tools": [
+    "file",
+    "git",
+    "shell"
+  ],
+  "max_steps": 12
+}

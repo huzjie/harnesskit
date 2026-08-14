@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: harnesskit-config
+  namespace: harnesskit
+data:
+  config.yaml: |
+    agent:
+      model: "deepseek"
+      loop: "react"
+    models:
+      deepseek:
+        provider: "openai-compat"
+        base_url: "https://api.deepseek.com/v1"
+        api_key: "${DEEPSEEK_API_KEY}"
+        model: "deepseek-chat"
+    memory:
+      backend: "sqlite"
+      path: "data/memory.db"

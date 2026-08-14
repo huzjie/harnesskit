@@ -1,0 +1,52 @@
+# harnesskit configuration
+# Copy to config.yaml and fill in your API keys.
+
+# Agent defaults
+agent:
+  model: "deepseek"          # which model registry entry to use by default
+  loop: "react"              # react | plan-execute | autonomous
+  system_prompt: "You are a helpful, reliable assistant."
+  max_steps: 12
+  max_tokens: 4096
+  temperature: 0.7
+
+# Model providers (name -> provider config)
+models:
+  deepseek:
+    provider: "openai-compat"
+    base_url: "https://api.deepseek.com/v1"
+    api_key: "YOUR_DEEPSEEK_API_KEY"
+    model: "deepseek-chat"
+  qwen:
+    provider: "openai-compat"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    api_key: "YOUR_DASHSCOPE_API_KEY"
+    model: "qwen-plus"
+  openai:
+    provider: "openai-compat"
+    base_url: "https://api.openai.com/v1"
+    api_key: "YOUR_OPENAI_API_KEY"
+    model: "gpt-4o-mini"
+  ollama:
+    provider: "ollama"
+    base_url: "http://localhost:11434"
+    model: "qwen3"
+
+# Memory backend: session | sqlite | file
+memory:
+  backend: "sqlite"
+  path: "data/memory.db"
+
+# Sandbox
+sandbox:
+  backend: "subprocess"      # subprocess | docker
+  workspace: "data/workspace"
+  allow_network: true
+
+# Skills directory (markdown skill files)
+skills:
+  dir: ""
+
+# Plugin discovery directory (plugin.json manifests)
+plugins:
+  dir: ""

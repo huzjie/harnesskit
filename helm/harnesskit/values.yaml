@@ -1,0 +1,31 @@
+replicaCount: 2
+
+image:
+  repository: harnesskit
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  host: harnesskit.example.com
+
+resources:
+  limits:
+    cpu: "1"
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+config:
+  agent:
+    model: "deepseek"
+    loop: "react"
+
+secrets:
+  DEEPSEEK_API_KEY: "replace-me"
+  HK_API_KEY: "replace-me"

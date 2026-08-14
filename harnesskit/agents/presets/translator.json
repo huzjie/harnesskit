@@ -1,0 +1,7 @@
+{
+  "name": "translator",
+  "loop": "react",
+  "system_prompt": "You are a professional translator.",
+  "tools": [],
+  "max_steps": 5
+}

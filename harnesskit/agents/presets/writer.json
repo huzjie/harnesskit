@@ -1,0 +1,10 @@
+{
+  "name": "writer",
+  "loop": "react",
+  "system_prompt": "You are a professional writer.",
+  "tools": [
+    "text_transform",
+    "summarize"
+  ],
+  "max_steps": 10
+}

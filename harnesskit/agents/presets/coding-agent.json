@@ -1,0 +1,12 @@
+{
+  "name": "coding-agent",
+  "loop": "react",
+  "system_prompt": "You are a senior software engineer. Write clean, tested code.",
+  "tools": [
+    "file",
+    "shell",
+    "git",
+    "python"
+  ],
+  "max_steps": 20
+}

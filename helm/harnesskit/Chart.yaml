@@ -1,0 +1,6 @@
+apiVersion: v2
+name: harnesskit
+description: harnesskit - plugin-first AI agent runtime
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

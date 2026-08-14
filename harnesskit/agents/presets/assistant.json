@@ -1,0 +1,11 @@
+{
+  "name": "assistant",
+  "loop": "react",
+  "system_prompt": "You are a helpful assistant.",
+  "tools": [
+    "datetime",
+    "calculator",
+    "web_search"
+  ],
+  "max_steps": 10
+}
